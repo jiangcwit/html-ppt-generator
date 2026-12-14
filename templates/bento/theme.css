@@ -1,4 +1,3 @@
-<style>
 .b{background:#f6f5fa;color:#211935;--mint:#c8f7da;--lilac:#e2d9ff;--violet:#6439d7;--night:#261f3e}
 .b .grid{position:absolute;inset:61px 76px 83px;display:grid;gap:24px;grid-template-columns:repeat(12,1fr);grid-template-rows:571px 1fr}
 .tile{border-radius:49px;overflow:hidden;position:relative;background:white;padding:48px;grid-column:span 4}
@@ -33,35 +32,10 @@
 .b3 .tile p{font-size:34px;line-height:1.6;margin-top:23px}
 .b3 .shape{height:320px;display:grid;place-items:center;margin-bottom:23px}
 .b3 .shape svg{width:240px}
-</style>
-<section class="b b1">
-  <div class="grid">
-    <article class="tile title lilac"><div class="en">{{label}}</div><h1>{{title.0}}<br>{{title.1}}</h1><p>{{subtitle}}</p></article>
-    <div class="tile photo"><img src="{{image}}" alt=""></div>
-    <article class="tile dark"><small>01</small><h3>{{tags.0}}</h3>
-      <svg viewBox="0 0 360 190" fill="none" stroke="#bdffda" stroke-width="9">@rings</svg></article>
-    <article class="tile mint"><small>02</small><h3>{{tags.1}}</h3>
-      <svg viewBox="0 0 360 190" fill="#248966">@bars</svg></article>
-    <article class="tile purple"><small>03</small><h3>{{tags.2}}</h3>
-      <svg viewBox="0 0 360 190" stroke="#ece2ff" stroke-width="4" fill="none">@waves</svg></article>
-  </div>
-</section>
-<section class="b b2">
-  <div class="grid">
-    <article class="tile question lilac"><div class="en">{{label}}</div><h2>{{title.0}}<br><b>{{title.1}}</b></h2>
-      <div class="button">{{action}}</div>
-      <svg class="cursor" viewBox="0 0 100 110"><path d="M8 7L90 55L57 62L77 94L56 104L38 71L13 94Z" fill="#211935" stroke="white" stroke-width="6" stroke-linejoin="round"/></svg>
-    </article>
-    <article class="tile purple metric"><h3>{{metrics.0.0}}</h3><div class="value">{{metrics.0.1}}<span>{{metrics.0.2}}</span></div></article>
-    <article class="tile mint metric"><h3>{{metrics.1.0}}</h3><div class="value">{{metrics.1.1}}<span>{{metrics.1.2}}</span></div></article>
-    <article class="tile dark explain"><div class="en">{{note}}</div><p>{{message}}</p></article>
-  </div>
-</section>
-<section class="b b3">
-  <div class="grid">
-    <article class="tile top dark"><h2>{{title.0}}{{title.1}}</h2><div class="en">{{label}}</div></article>
-    <article class="tile mint"><small>01</small><div class="shape"><svg viewBox="0 0 240 240" fill="#279870">@flower</svg></div><h3>{{items.0.0}}</h3><p>{{items.0.1}}</p></article>
-    <article class="tile lilac"><small>02</small><div class="shape"><svg viewBox="0 0 240 240">@stack</svg></div><h3>{{items.1.0}}</h3><p>{{items.1.1}}</p></article>
-    <article class="tile purple"><small>03</small><div class="shape"><svg viewBox="0 0 240 240" fill="none" stroke="#d2ffe2" stroke-width="6">@orbit</svg></div><h3>{{items.2.0}}</h3><p>{{items.2.1}}</p></article>
-  </div>
-</section>
+.focus.bento{background:#e2d9ff;color:#241933;box-shadow:inset 0 0 0 54px #f6f5fa}
+.focus.bento b,.focus.bento .en{color:#663cd4}
+[data-theme="bento"]{--paper:#eee9ff;--ink:#201937;--accent:#623acc}
+.spread[data-theme=bento] .art{position:relative;grid-column:7/13;grid-row:1;height:768px;border-radius:56px}
+.spread[data-theme=bento] .copy{padding-right:40px}
+.spread[data-theme=bento] .plot{grid-column:7/13;padding:64px;background:white;border-radius:48px}
+[data-theme=bento] .measure div,[data-theme=bento] .measure i{border-radius:16px}

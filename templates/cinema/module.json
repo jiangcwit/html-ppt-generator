@@ -1,0 +1,14 @@
+{
+  "name": "极简发布会风",
+  "order": 4,
+  "width": {
+    "cover": 1000,
+    "case": 1650,
+    "points": 1090
+  },
+  "images": {
+    "cover": "cover",
+    "scene": "scene",
+    "points": "horizon"
+  }
+}

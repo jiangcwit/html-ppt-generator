@@ -2,9 +2,12 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const [file,out,choice='cinema',...flags]=process.argv.slice(2);
-const styles={magazine:'极简杂志风',tech:'科技发布会风',bento:'Bento Grid 卡片风',cinema:'极简发布会风'};
+const root=path.resolve(__dirname,'../templates');
+const modules=Object.fromEntries(fs.readdirSync(root).filter(k=>/^[a-z][a-z0-9-]*$/.test(k)&&fs.existsSync(path.join(root,k,'module.json'))).map(k=>[k,require(path.join(root,k,'module.json'))]).sort((a,b)=>a[1].order-b[1].order));
+const styles=Object.fromEntries(Object.entries(modules).map(([key,m])=>[key,m.name]));
+for(const v of Object.values(styles))if(!v||/[\\/<>"]/.test(v))throw Error('模块名称无效');
 const keys=Object.keys(styles),selected=choice==='all'?keys:choice.split(',');
-const types=['cover','case','points','focus'];
+const types=['cover','case','points','focus','scene','compare'];
 if(!file||!out||selected.some(s=>!keys.includes(s))||new Set(selected).size!==selected.length||flags.some(f=>f!=='--replace')){
  console.error('node build.cjs deck.json output/ [magazine|tech|bento|cinema|all|tech,bento] [--replace]');
  process.exit(2);
@@ -16,24 +19,16 @@ if(!Array.isArray(spec.slides)||!spec.slides.length)throw Error('slides 必须�
 const pad=n=>String(n).padStart(2,'0');
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function image(src,fallback){
- const fn=src?path.resolve(path.dirname(file),src):asset(fallback+'.webp');
+ const fn=src?path.resolve(path.dirname(file),src):fallback;
  const ext=path.extname(fn).slice(1).toLowerCase();
  if(!['jpg','jpeg','png','webp'].includes(ext))throw Error('请提供 PNG、JPEG 或 WebP 图片');
  return 'data:image/'+(ext==='jpg'?'jpeg':ext)+';base64,'+fs.readFileSync(fn).toString('base64');
 }
-const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const shapes={
- rings:many(9,i=>'<ellipse cx="'+(78+i*25)+'" cy="96" rx="57" ry="84" transform="rotate(28 '+(78+i*25)+' 96)"/>'),
- bars:many(9,i=>'<rect x="'+(i*39)+'" y="'+(148-15*i)+'" height="'+(26+15*i)+'" width="29" rx="9"/>'),
- waves:many(17,i=>'<path d="M0 '+(105+i*4)+' C95 '+(-156+i*19)+' 232 '+(308-i*20)+' 348 '+(22+i*6)+'"/>'),
- flower:many(14,i=>'<ellipse cx="120" cy="58" rx="19" ry="54" transform="rotate('+i*360/14+' 120 120)"/>'),
- stack:many(5,i=>'<path d="M12 '+(150-i*23)+'l108 -47 108 47 -108 47Z" fill="hsl(259,75%,'+(34+i*9)+'%)" stroke="#e2d9ff" stroke-width="3"/>'),
- orbit:many(9,i=>'<ellipse cx="120" cy="120" rx="62" ry="113" transform="rotate('+i*20+' 120 120)"/>')
-};
 function buildStyle(style){
- const source=read(style+'.html');
- const css=source.match(/<style>([^]*?)<\/style>/)[1];
- const templates=source.match(/<section [^]*?<\/section>/g);
+ const mod=modules[style],dir=path.join(root,style);
+ const load=name=>fs.readFileSync(path.join(dir,name),'utf8');
+ const css=load('theme.css'),motion=load('motion.js');
+ const shapes=fs.existsSync(path.join(dir,'shapes.cjs'))?require(path.join(dir,'shapes.cjs')):{};
  const pages=spec.slides.map((raw,index)=>{
    const fail=msg=>{throw Error(style+' 第 '+(index+1)+' 页，'+msg)};
    const data={brand:spec.brand??'',label:'',...raw,...raw[style]};
@@ -41,28 +36,44 @@ function buildStyle(style){
    if(kind<0)fail('未知 type '+type);
    if(!Array.isArray(title)||title.length!==2||title.some(v=>typeof v!=='string'||!v.trim()))fail('title 需为两段非空文字');
    if(type==='points'&&(!Array.isArray(data.items)||data.items.length!==3))fail('items 需为三行要点');
-   const ms=Math.round((data.seconds??[6.1,7.7,9.6,6.4][kind])*1000);
+   const ms=Math.round((data.seconds??[6.1,7.7,9.6,6.4,6.8,8.2][kind])*1000);
    if(!Number.isFinite(ms)||ms<=0)fail('seconds 须大于零');
    data.index=index;
    data.counter=pad(index+1)+' / '+pad(spec.slides.length);
-   let template=templates[kind];
+   const mode=data.motion??spec.motion??'full';
+   if(!['full','soft','none'].includes(mode))fail('motion 只支持 full / soft / none');
+   let template;
+   if(type!=='focus'){
+     const fileName=type+'.html';
+     template=fs.existsSync(path.join(dir,fileName))?load(fileName):read(fileName);
+   }
+   if(type==='compare'){
+     const series=data.series;
+     if(!Array.isArray(series)||series.length<2||series.length>4||series.some(r=>!Array.isArray(r)||typeof r[0]!=='string'||!Number.isFinite(r[1])||r[1]<0))fail('series 需 2–4 组 [标签, 非负数值]');
+     const max=Math.max(...series.map(r=>r[1]))||1;
+     template=template.replace('@measures',series.map((r,i)=>'<div class="measure"><span>{{series.'+i+'.0}}</span><strong>{{series.'+i+'.1}} {{unit}}</strong><div><i style="width:'+r[1]/max*100+'%"></i></div></div>').join(''));
+   }
    if(type==='focus'){
      template='<section class="focus '+style+(data.image?' with-image':'')+'">'+
        (data.image?'<img class="bg" src="{{image}}" alt="">':'')+
        '<div class="en">{{label}}</div><h2>{{title.0}}<br><b>{{title.1}}</b></h2><p>{{message}}</p></section>';
    }
-   if(template.includes('{{image}}'))data.image=image(data.image,type==='points'?'horizon':style);
-   return template.replace('<section ', '<section data-ms="'+ms+'" data-taps="'+(data.taps===2?2:1)+'" ')
-    .replace(/@(rings|bars|waves|flower|stack|orbit)/g,(_,key)=>shapes[key])
+   if(template.includes('{{image}}')){
+     const art=data.art??mod.images[type];
+     if(!data.image&&(!art||!/^[a-z0-9-]+$/.test(art)))fail('缺少或无效的内置图片名');
+     data.image=image(data.image,path.join(dir,'images',art+'.webp'));
+   }
+   return template.replace('<section ', '<section data-theme="'+style+'" data-type="'+type+'" data-motion="'+mode+'" data-width="'+(mod.width[type]??810)+'" data-ms="'+ms+'" data-taps="'+(data.taps===2?2:1)+'" ')
+    .replace(/@(\w+)/g,(tag,key)=>shapes[key]??tag)
     .replace(/\{\{([.\w]+)\}\}/g,(_,key)=>{
       const value=key.split('.').reduce((a,k)=>a?.[k],data);
       if(typeof value!=='string'&&typeof value!=='number')fail('缺失或格式错误 '+key);
       if(key==='image')return value;
       const text=esc(value);
-      return text.replace(/\r?\n/g,style==='bento'||style==='tech'||type==='focus'?'<br>':'');
+      return text.replace(/\r?\n/g,style==='bento'||style==='tech'||['focus','scene','compare'].includes(type)?'<br>':'');
     });
  });
- return {style,css,body:pages.join('\n')};
+ return {style,css,motion,body:pages.join('\n')};
 }
 const parts=selected.map(buildStyle);
 const count=spec.slides.length;
@@ -89,7 +100,8 @@ function documentFor(group){
   <button id="full" title="全屏 (F)" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </footer>
 <div id="time"></div>
-<script>${read('show.js')}</script>
+<script>const themes={${group.map(g=>JSON.stringify(g.style)+':'+g.motion).join(',')}};
+${read('show.js')}</script>
 </body>
 </html>`;
 }

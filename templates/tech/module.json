@@ -1,0 +1,13 @@
+{
+  "name": "科技发布会风",
+  "order": 2,
+  "width": {
+    "cover": 735,
+    "case": 1690,
+    "points": 1690
+  },
+  "images": {
+    "cover": "cover",
+    "scene": "scene"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "极简杂志风",
+  "order": 1,
+  "width": {
+    "cover": 746,
+    "case": 860,
+    "points": 665
+  },
+  "images": {
+    "cover": "cover",
+    "scene": "scene"
+  }
+}

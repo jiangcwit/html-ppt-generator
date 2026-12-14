@@ -15,9 +15,14 @@
 
 ## 效果展示
 
+[在线演示](https://jiangcwit.github.io/html-ppt-generator/demo/showreel.html) · [新版分镜](references/showcase.json) · [设计方法](references/design.md) · [扩展模块](references/content.md#添加新模块)
+
+新版每套六页，共 13 张可选主视觉，新增图文场景和数据比较。按空格播放，数字键 1–4 切换风格。下面的 GIF 保留原三页短版。
+
+
 同一份内容《AI 时代程序员的归宿》，四种讲法。下面四张是技能自带的 `export.cjs` 从 HTML 实录的循环动图，不是设计稿。
 
-想自己翻着看：克隆仓库后直接用浏览器打开 `docs/demo/showreel.html`（四套 12 页连播），或 `docs/demo/magazine.html` / `tech.html` / `bento.html` / `cinema.html`。都是离线单文件，不需要起服务，也不需要联网。
+想自己翻着看：克隆仓库后直接用浏览器打开 `docs/demo/showreel.html`（四套 24 页连播），或 `docs/demo/magazine.html` / `tech.html` / `bento.html` / `cinema.html`。都是离线单文件，不需要起服务，也不需要联网。
 
 <table>
 <tr>
@@ -72,8 +77,8 @@ ln -s ~/.agents/skills/html-ppt-generator ~/.claude/skills/html-ppt-generator
 {
   "brand": "你的品牌",
   "slides": [
-    { "type": "cover", "label": "THE FUTURE OF CODE", "title": ["AI 时代", "程序员的归宿"], "subtitle": "从写出代码，到解决问题。" },
-    { "type": "case", "label": "DOUBLE CLICK", "title": ["报修连点两次，", "派几张工单？"], "magazine": { "message": "…", "ticket": ["…"] } }
+    { "type": "cover", "label": "THE FUTURE OF CODE", "title": ["AI 时代", "程序员的归宿"], "subtitle": "从写出代码，到解决问题。", "tags":["领域认知","工程能力","AI 协同"] },
+    { "type": "scene", "title": ["接口写好了，", "谁来定规则？"], "message":"同一次报修，为什么提交了两次？" }
   ]
 }
 ```
@@ -124,10 +129,12 @@ GIF 另需支持 `palettegen` / `paletteuse` 的 FFmpeg（可选 Gifsicle 压缩
 │   ├── content.md            # deck.json 字段、版式选择与主视觉规范
 │   ├── example.json          # 可复现的四风格示例
 │   └── export.md             # 导出参数、依赖与排查
-├── assets/
-│   ├── magazine|tech|bento|cinema.html   # 四套模板（含 CSS 与动效）
-│   ├── base.css  show.js                 # 公共样式与播放器
-│   └── *.webp                            # 内置示范主视觉
+├── templates/                 # 每种风格独立维护
+│   ├── magazine/
+│   ├── tech/
+│   ├── bento/
+│   └── cinema/
+├── assets/                    # 共享网格、播放器、图文页和比较页
 ├── scripts/
 │   ├── build.cjs             # 按风格把 deck.json 渲染成离线 HTML
 │   └── export.cjs            # 截帧校验，导出 PNG / PDF / PPTX / GIF

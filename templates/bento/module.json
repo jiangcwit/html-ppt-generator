@@ -1,0 +1,13 @@
+{
+  "name": "Bento Grid 卡片风",
+  "order": 3,
+  "width": {
+    "cover": 885,
+    "case": 734,
+    "points": 1180
+  },
+  "images": {
+    "cover": "cover",
+    "scene": "scene"
+  }
+}

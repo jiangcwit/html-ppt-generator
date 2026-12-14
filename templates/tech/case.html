@@ -1,0 +1,21 @@
+<section class="t t2">
+  <div class="label">{{label}}</div>
+  <h2>{{title.0}}<b>{{title.1}}</b></h2>
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <radialGradient id="blue{{index}}"><stop stop-color="#168ffe" stop-opacity=".48"/><stop offset="1" stop-color="#00132e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="glow{{index}}"><stop stop-color="#4a82ff"/><stop offset=".5" stop-color="#a2faff"/><stop offset="1" stop-color="#4388ff"/></linearGradient>
+    </defs>
+    <g stroke="url(#glow{{index}})" stroke-width="3" fill="none">
+      <path d="M465 485 C715 485 640 636 810 636"/><path d="M465 787 C715 787 640 636 810 636"/><path d="M1110 636H1400" stroke="#84cdff"/>
+      <circle cx="960" cy="636" r="330" fill="url(#blue{{index}})" stroke="none"/>
+      <circle cx="960" cy="636" r="150"/><circle cx="960" cy="636" r="165" stroke-dasharray="2 10"/>
+    </g>
+  </svg>
+  <canvas></canvas>
+  <div class="node" style="top:435px">{{flow.0.0}}<small>{{flow.0.1}}</small></div>
+  <div class="node" style="top:737px">{{flow.1.0}}<small>{{flow.1.1}}</small></div>
+  <div class="gate">{{flow.2.0}}<small>{{flow.2.1}}</small></div>
+  <div class="node right">{{flow.3.0}}<small>{{flow.3.1}}</small></div>
+  <div class="stamp">{{counter}}</div>
+</section>
