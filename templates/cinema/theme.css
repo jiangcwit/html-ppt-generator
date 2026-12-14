@@ -19,3 +19,8 @@
 .spread[data-theme=cinema] h2{font-weight:400;letter-spacing:.04em;line-height:1.35}
 .spread[data-theme=cinema] b{font-weight:400}
 .spread[data-theme=cinema] .measure i{height:10px}
+.board[data-theme=cinema]{font-family:"Songti SC","STSong",serif;background:radial-gradient(ellipse at 67% 110%,#44301c,transparent 67%),#090807}
+.board[data-theme=cinema] :is(h2,h3,b){font-weight:400;letter-spacing:.05em}
+.board[data-theme=cinema] article{border:1px solid #ebc28a50;background:linear-gradient(155deg,#ffdfaa10,transparent 38%,#080705b3),radial-gradient(ellipse at 50% 33%,#e7a95b14,transparent 51%)}
+.board[data-theme=cinema] svg{filter:drop-shadow(0 0 16px #ffb86170)}
+.board[data-theme=cinema] .serial{font:italic 36px Georgia}

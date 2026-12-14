@@ -99,10 +99,15 @@ async function main(){
        await seek(p,i,5000);
        const issues=await p.evaluate(()=>{
          const s=slides[page];
-         return [...s.querySelectorAll('h1,h2,h3,p,.tile,.value,.gate,.node,.en,.ticket,.reveal,.label')].filter(el=>{
+         return [...s.querySelectorAll('h1,h2,h3,p,.panels article,.tile,.value,.gate,.node,.en,.ticket,.reveal,.label')].filter(el=>{
            const r=el.getBoundingClientRect();
+           if(el.matches('.panels article')){
+             const icon=el.querySelector('svg').getBoundingClientRect();
+             const heading=el.querySelector('h3').getBoundingClientRect();
+             if(icon.bottom>heading.top&&icon.right>heading.left)return true;
+           }
            return r.left<-.5||r.top<-.5||r.right>1920.5||r.bottom>1080.5||
-             (el.matches(".tile,.reveal")&&el.scrollHeight>el.clientHeight+2)||el.scrollWidth>el.clientWidth+(el.querySelector('.reveal')?12:2);
+             (el.matches(".tile,.reveal,.panels article")&&el.scrollHeight>el.clientHeight+2)||el.scrollWidth>el.clientWidth+(el.querySelector('.reveal')?12:2);
          }).map(el=>el.innerText.slice(0,22));
        });
        if(issues.length)console.warn('请检查第 '+(i+1)+' 页边界',issues);

@@ -31,3 +31,8 @@
 [data-theme="magazine"]{--paper:#f4f0e7;--ink:#181714;--accent:#d93713}
 .spread[data-theme=magazine] .en{border-top:3px solid;padding-top:24px;width:72%}
 .spread[data-theme=magazine] p{font-family:"Songti SC",serif}
+.board[data-theme=magazine] article{border-top:6px solid;background:#e9e4d8}
+.board[data-theme=magazine] article:nth-child(2){background:#1c1b18;color:#fcf6ed;--tone:#ff603a}
+.board[data-theme=magazine] article:last-child{background:#c83111;color:white;--tone:#fff2df}
+.board[data-theme=magazine] .serial{font:italic 56px/.8 Georgia}
+.board[data-theme=magazine] p{font-family:"Songti SC",serif;opacity:1}

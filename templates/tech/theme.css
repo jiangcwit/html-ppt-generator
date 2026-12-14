@@ -30,3 +30,8 @@
 [data-theme=tech] .measure i{background:linear-gradient(90deg,#345ef7,#97edff)}
 
 .t3 article span{display:inline-block}
+.board[data-theme=tech]{background:radial-gradient(ellipse at 78% 88%,#103675,transparent 67%),#030917}
+.board[data-theme=tech] article{background:linear-gradient(140deg,#102c56bf,#061127cc),repeating-linear-gradient(90deg,transparent 0 39px,#438ed94a 39px 40px);border:1px solid #6aa8ef61;border-radius:16px}
+.board[data-theme=tech] article:after{position:absolute;content:"";width:68px;height:3px;top:-2px;left:43px;background:var(--accent);box-shadow:0 0 14px #378aff}
+.board[data-theme=tech] svg{filter:drop-shadow(0 0 9px #227cff)}
+.board[data-theme=tech] .serial{font-family:monospace}

@@ -1,4 +1,7 @@
 ({
+ accentCard(card,play){
+   play(card.querySelector('svg'),[{rotate:'-10deg',scale:'.85'},{rotate:'5deg',scale:'1.06'},{rotate:'0deg',scale:'1'}],460,1280,'ease-in-out');
+ },
  enter({s,intro,batch,smooth,focus,fade,rise}){
    if(s.dataset.type==='scene'){
      intro(fade,{duration:660});

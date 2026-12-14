@@ -96,6 +96,22 @@ iframe{width:100%;aspect-ratio:16/9;display:block;border:none;background:black}
  .dialogbar{font-size:12px;gap:6px;padding:9px}.dialogbar .tools{gap:9px}
  footer{gap:12px}.panel .row,pre{padding:14px}.guide p,#prompt{font-size:15px}
 }
+.samples{margin-top:42px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.samples p{margin:10px 0 22px;color:var(--muted);font-size:14px}
+#layouts{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#layouts a{display:block}
+#layouts img{width:100%;display:block;aspect-ratio:16/9;border-radius:6px;margin-bottom:12px}
+#layouts small{display:block;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ .rail button,#layouts a{transition:transform .3s ease-out,color .2s}
+ .rail button:hover,#layouts a:hover{transform:translateY(-5px)}
+ #layouts a{animation:showCard .54s both;animation-delay:var(--wait)}
+ #layouts img{transition:box-shadow .25s}
+ #layouts a:hover img{box-shadow:0 0 0 2px var(--accent)}
+ @keyframes showCard{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:950px){#layouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#layouts{grid-template-columns:repeat(2,minmax(0,1fr))}#layouts a:last-child{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,7 +124,7 @@ iframe{width:100%;aspect-ratio:16/9;display:block;border:none;background:black}
 <div class="tools"><a href="#demo">模板</a><a href="#install">安装</a><a href="#usage">使用指南</a><a class="repo" href="https://github.com/jiangcwit/html-ppt-generator">GitHub ↗</a></div>
 </nav>
 <div class="intro">
-<div class="mono eyebrow accent">AGENT SKILL &nbsp; / &nbsp; V1.1.0</div>
+<div class="mono eyebrow accent">AGENT SKILL &nbsp; / &nbsp; V1.2.0</div>
 <h1>一份提纲，<br>四种<em class="accent">电影感</em>演示</h1>
 <p>让 AI 把文章或项目材料做成动态 HTML 幻灯片。<br>一个文件，打开浏览器就能离线演讲。</p>
 <div class="row actions"><a id="play" class="action primary" href="demo/cinema.html"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>预览演示</a><a class="action" href="#install">安装技能 ↓</a></div>
@@ -131,6 +147,11 @@ iframe{width:100%;aspect-ratio:16/9;display:block;border:none;background:black}
 <noscript><a href="demo/cinema.html">极简发布会</a> · <a href="demo/magazine.html">杂志</a> · <a href="demo/tech.html">科技</a> · <a href="demo/bento.html">Bento</a></noscript>
 <div class="effects"><span class="muted">转场试看</span><div id="motions"></div><a id="open" class="accent" href="demo/cinema.html">完整演示 ↗</a></div>
 </section>
+<section class="samples" id="cards">
+<div class="row between"><h2>卡片编排与动效</h2><a class="accent" href="demo/cards.html">20 页连播 ↗</a></div>
+<p id="styleNote" aria-live="polite"></p>
+<div id="layouts"></div>
+</section>
 <section class="guide" id="install">
 <div><span class="mono accent">01 &nbsp; / &nbsp; INSTALL</span><h2>安装技能</h2><p>准备好 Git 和 Node.js 18+，在 macOS 或 Linux 终端运行以下命令。已有技能目录时，先确认安装位置，避免重复克隆。</p><a class="accent" href="https://github.com/jiangcwit/html-ppt-generator#readme">查看完整安装说明 ↗</a></div>
 <div>
@@ -149,7 +170,7 @@ node "$S/scripts/build.cjs" "$S/references/showcase.json" output all</pre></div>
 </div>
 </section>
 </main>
-<footer class="wrap"><span>© 小程数字实验室 &nbsp; / &nbsp; <a href="https://github.com/jiangcwit/html-ppt-generator/tree/v1.1.0">v1.1.0</a></span><div class="row"><a href="https://github.com/jiangcwit/html-ppt-generator/blob/main/SKILL.md">SKILL.md ↗</a><a href="https://github.com/jiangcwit/html-ppt-generator/blob/main/LICENSE">MIT License ↗</a></div></footer>
+<footer class="wrap"><span>© 小程数字实验室 &nbsp; / &nbsp; <a href="https://github.com/jiangcwit/html-ppt-generator/tree/v1.2.0">v1.2.0</a></span><div class="row"><a href="https://github.com/jiangcwit/html-ppt-generator/blob/main/SKILL.md">SKILL.md ↗</a><a href="https://github.com/jiangcwit/html-ppt-generator/blob/main/LICENSE">MIT License ↗</a></div></footer>
 <dialog aria-label="演示预览">
 <div class="dialogbar"><span id="title"></span><div class="tools"><a id="standalone" target="_blank" rel="noopener">新窗口打开 ↗</a><button class="close" autofocus aria-label="关闭预览">×</button></div></div>
 <iframe title="HTML 幻灯片" allowfullscreen></iframe>
@@ -176,7 +197,25 @@ function choose(i){
  }
  $('#count').textContent='0'+(current+1)+' / 04';
  $('#open').href=$('#play').href='demo/'+key+'.html';
- $('#prompt').textContent='用 $html-ppt-generator 把附件做成 6 页'+name+'风格（'+key+'）的 HTML 演示，面向第一次了解项目的同事。先讲一个具体问题，再展示解决过程和结果。每页只讲一个重点，保留手动翻页和自动播放，交付离线 HTML 和源 JSON。';
+ $('#prompt').textContent='用 $html-ppt-generator 把附件做成 6 页'+name+'风格（'+key+'）的 HTML 演示，面向第一次了解项目的同事。先讲一个具体问题，再展示解决过程和结果。每页只讲一个重点，用一页三张卡片展示关键步骤，按顺序翻起卡片并逐一显示图形和说明。保留手动翻页和自动播放，交付离线 HTML 和源 JSON。';
+ const accent={magazine:'几何图形套印对齐',tech:'信号图形逐层点亮',bento:'彩色图形轻弹回正',cinema:'金色线稿缓缓聚焦'};
+ $('#styleNote').textContent=name+' · '+accent[key]+'。点击下方任意一页试看，切换上方模板可对比同一页的效果。';
+ const recipes=[
+   ['并列三栏','错峰上升','横向揭示'],['左主右辅','扇形散开','逐层放大'],
+   ['递进阶梯','依次翻起','波形生长'],['中心突出','从中展开','旋转聚焦'],['上二下一','回弹落位','交错拼合']
+ ];
+ $('#layouts').replaceChildren(...recipes.map(([layout,entry,detail],i)=>{
+   const a=document.createElement('a'),page=['magazine','tech','bento','cinema'].indexOf(key)*5+i+1;
+   a.style.setProperty('--wait',i*65+'ms');
+   a.href='demo/cards.html#'+page;
+   a.innerHTML='<img loading="lazy" alt="" src="demo/cards/'+key+(i+1)+'.jpg">'+layout+'<small>'+entry+' · '+detail+'</small>';
+   a.onclick=e=>{
+     if(e.ctrlKey||e.metaKey)return;
+     e.preventDefault();
+     preview(page,layout,'demo/cards.html');
+   };
+   return a;
+ }));
  $('#motions').replaceChildren(...motions.split(' ').map((label,n)=>{
    const btn=document.createElement('button');
    btn.textContent=label;
@@ -184,8 +223,8 @@ function choose(i){
    return btn;
  }));
 }
-function preview(page,label){
- const url=$('#play').href+'#'+page;
+function preview(page,label,source=$('#play').href){
+ const url=source+'#'+page;
  $('#title').textContent=sets[current][1]+' · '+label;
  $('#standalone').href=url;
  frame.src=url;

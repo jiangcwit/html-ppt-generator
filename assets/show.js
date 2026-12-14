@@ -58,6 +58,7 @@ function enter(s){
    if(!preset)return s.animate(frames,options);
    return s.animate(preset.frames,{duration:Math.min(preset.ms,Number(s.dataset.ms)),easing:'cubic-bezier(.33,.06,.22,1)'});
  }
+ if(s.dataset.type==='cards')return enterCards({s,intro,batch,fade,rise,focus,smooth});
  if(s.dataset.type==='compare'){
    intro(fade,{duration:490});
    batch('.copy>*',rise,110,700,140);

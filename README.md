@@ -1,6 +1,6 @@
 # html-ppt-generator
 
-**作者** 小程数字实验室 · **版本** [v1.1.0](https://github.com/jiangcwit/html-ppt-generator/tree/v1.1.0)
+**作者** 小程数字实验室 · **版本** [v1.2.0](https://github.com/jiangcwit/html-ppt-generator/tree/v1.2.0)
 
 **用 AI 生成电影级 HTML PPT 演示。**
 
@@ -14,6 +14,16 @@
 <img alt="styles" src="https://img.shields.io/badge/styles-4-7aa2ff">
 <img alt="offline" src="https://img.shields.io/badge/build-offline%20%C2%B7%20no%20npm-9aa3b2">
 </p>
+
+## 卡片编排与页内动画
+
+[试看四套风格的 20 页卡片](https://jiangcwit.github.io/html-ppt-generator/demo/cards.html) · [五页输入](references/cards.json) · [配置表](references/content.md#卡片编排与页内动画)
+
+每套模板都支持 5 种布局、5 种卡片进场和 5 组元素动画。三项可分别组合。例如 `"layout":3, "cardMotion":1, "elementMotion":2` 让三张卡排成阶梯，依次上升，图形逐层放大。杂志风用几何套印，科技风用信号高光，Bento 用弹性图形，极简发布会用金色线稿。
+
+```bash
+node scripts/build.cjs references/cards.json card-output all
+```
 
 ## 动效设计
 

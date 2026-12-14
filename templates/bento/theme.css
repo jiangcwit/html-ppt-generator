@@ -39,3 +39,8 @@
 .spread[data-theme=bento] .copy{padding-right:40px}
 .spread[data-theme=bento] .plot{grid-column:7/13;padding:64px;background:white;border-radius:48px}
 [data-theme=bento] .measure div,[data-theme=bento] .measure i{border-radius:16px}
+.board[data-theme=bento]{background:#f6f5fa}
+.board[data-theme=bento] article{border-radius:46px;background:#bdffda;--tone:#11684c}
+.board[data-theme=bento] article:nth-child(2){background:#ded2ff;--tone:#5a32bb}
+.board[data-theme=bento] article:last-child{background:#603bc3;color:white;--tone:#d3ffe7}
+.board[data-theme=bento] .serial{font-weight:700}
