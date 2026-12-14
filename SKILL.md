@@ -1,5 +1,8 @@
 ---
 name: html-ppt-generator
+metadata:
+  author: "小程数字实验室"
+  version: "1.0.0"
 description: 把主题、提纲、文章或项目材料做成有电影感的 HTML 演示（HTML PPT、网页幻灯片、用 HTML 替代 PPT、四种演示风格）。支持极简杂志风、科技发布会风、Bento Grid 卡片风、极简发布会风，支持按需导出循环 GIF、PNG、PDF 或整页图片型 PPTX。适用于复用这四套动效和制作公众号演示动图。
 ---
 

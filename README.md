@@ -1,5 +1,7 @@
 # html-ppt-generator
 
+**作者** 小程数字实验室 · **版本** [v1.0.0](https://github.com/jiangcwit/html-ppt-generator/tree/v1.0.0)
+
 **用 AI 生成电影级 HTML PPT 演示。**
 
 把一个主题、一份提纲、一篇公众号文章或一堆项目材料交给 Agent，它产出一个浏览器直接打开就能讲的演示：自动播放、空格暂停、方向键翻页、F 全屏、手机滑动，从封面到落幕是一条完整的叙事线。四套风格模板任选，同一份内容还能一次出四种讲法；需要交付时再导出 GIF、PNG、PDF 或整页图片型 PPTX。
