@@ -20,24 +20,24 @@
 <table>
 <tr>
 <td width="50%">
-<a href="https://275593469.github.io/html-ppt-generator/demo/magazine.html"><img src="docs/demo/gifs/magazine.gif" alt="极简杂志风"></a>
+<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/magazine.html"><img src="docs/demo/gifs/magazine.gif" alt="极简杂志风"></a>
 <b>极简杂志风 <code>magazine</code></b><br>
 米白纸面、朱红几何块，标题揭幕与纸张叠印。适合观点表达、编辑叙事。
 </td>
 <td width="50%">
-<a href="https://275593469.github.io/html-ppt-generator/demo/tech.html"><img src="docs/demo/gifs/tech.gif" alt="科技发布会风"></a>
+<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/tech.html"><img src="docs/demo/gifs/tech.gif" alt="科技发布会风"></a>
 <b>科技发布会风 <code>tech</code></b><br>
 深蓝近黑、冷光扫过，双路汇流与波形推进。适合技术路径、架构与流程。
 </td>
 </tr>
 <tr>
 <td width="50%">
-<a href="https://275593469.github.io/html-ppt-generator/demo/bento.html"><img src="docs/demo/gifs/bento.gif" alt="Bento Grid 卡片风"></a>
+<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/bento.html"><img src="docs/demo/gifs/bento.gif" alt="Bento Grid 卡片风"></a>
 <b>Bento Grid 卡片风 <code>bento</code></b><br>
 错峰翻入、指针点击、结果卡落位。适合操作演示、前后对比。
 </td>
 <td width="50%">
-<a href="https://275593469.github.io/html-ppt-generator/demo/cinema.html"><img src="docs/demo/gifs/cinema.gif" alt="极简发布会风"></a>
+<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/cinema.html"><img src="docs/demo/gifs/cinema.gif" alt="极简发布会风"></a>
 <b>极简发布会风 <code>cinema</code></b><br>
 光影慢推、双涟漪、远景收束。适合讲故事、开场与落幕。
 </td>
@@ -48,15 +48,15 @@
 
 不用装任何东西，直接看：
 
-**→ https://275593469.github.io/html-ppt-generator/**
+**→ https://xiaocheng-lab.github.io/html-ppt-generator/**
 
 | 入口 | 说明 |
 | --- | --- |
-| [连播合集](https://275593469.github.io/html-ppt-generator/demo/showreel.html) | 四套风格 12 页顺序播放，适合一次性看全 |
-| [极简杂志风](https://275593469.github.io/html-ppt-generator/demo/magazine.html) | `magazine` |
-| [科技发布会风](https://275593469.github.io/html-ppt-generator/demo/tech.html) | `tech` |
-| [Bento Grid 卡片风](https://275593469.github.io/html-ppt-generator/demo/bento.html) | `bento` |
-| [极简发布会风](https://275593469.github.io/html-ppt-generator/demo/cinema.html) | `cinema` |
+| [连播合集](https://xiaocheng-lab.github.io/html-ppt-generator/demo/showreel.html) | 四套风格 12 页顺序播放，适合一次性看全 |
+| [极简杂志风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/magazine.html) | `magazine` |
+| [科技发布会风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/tech.html) | `tech` |
+| [Bento Grid 卡片风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/bento.html) | `bento` |
+| [极简发布会风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/cinema.html) | `cinema` |
 
 ## 安装
 
@@ -64,7 +64,7 @@
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/275593469/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
+git clone https://github.com/xiaocheng-lab/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
 ```
 
 只要某一个客户端用（按需选其一，或做成软链）：
