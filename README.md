@@ -52,7 +52,7 @@
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/xiaocheng-lab/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
+git clone https://github.com/jiangcwit/html-ppt-generator.git ~/.agents/skills/html-ppt-generator
 ```
 
 只要某一个客户端用（按需选其一，或做成软链）：
