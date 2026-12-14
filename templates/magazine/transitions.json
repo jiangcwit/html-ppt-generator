@@ -1,0 +1,7 @@
+[
+  {"name": "斜切揭封", "ms": 880, "frames": [{"clipPath": "polygon(0 0,0 0,-32% 100%,0 100%)"}, {"clipPath": "polygon(0 0,132% 0,100% 100%,0 100%)"}]},
+  {"name": "折页展开", "ms": 900, "frames": [{"opacity": 0, "transform": "perspective(2500px) rotateY(-55deg) translateX(-15%)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "套印归位", "ms": 760, "frames": [{"opacity": 0, "transform": "translate(-6%,12%) rotate(-4deg)"}, {"opacity": 1, "transform": "translate(0,-0.7%) rotate(.3deg)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "栏线扩展", "ms": 790, "frames": [{"clipPath": "inset(0% 66% 0% 34%)"}, {"clipPath": "inset(0%)"}]},
+  {"name": "抽出底稿", "ms": 820, "frames": [{"opacity": 0, "transform": "translateY(40%) skewX(-6deg)"}, {"opacity": 1, "transform": "none"}]}
+]

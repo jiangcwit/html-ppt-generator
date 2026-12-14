@@ -1,0 +1,7 @@
+[
+  {"name": "光圈启动", "ms": 960, "frames": [{"clipPath": "circle(0% at 72% 44%)"}, {"clipPath": "circle(92% at 72% 44%)"}]},
+  {"name": "扫描成像", "ms": 850, "frames": [{"clipPath": "inset(0 0 100% 0)", "filter": "brightness(2.1)"}, {"clipPath": "inset(0)", "filter": "brightness(1)"}]},
+  {"name": "双向接通", "ms": 790, "frames": [{"clipPath": "inset(49.9% 50%)"}, {"clipPath": "inset(49.9% 0%)", "offset": 0.28}, {"clipPath": "inset(0%)"}]},
+  {"name": "频段锁定", "ms": 780, "frames": [{"opacity": 0, "transform": "scaleY(.12)", "filter": "blur(16px)"}, {"opacity": 1, "transform": "scaleY(1)", "filter": "blur(0px)"}]},
+  {"name": "纵深穿越", "ms": 960, "frames": [{"opacity": 0, "transform": "perspective(900px) translateZ(320px)"}, {"opacity": 1, "transform": "none"}]}
+]

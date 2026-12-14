@@ -1,6 +1,6 @@
 # html-ppt-generator
 
-**作者** 小程数字实验室 · **版本** [v1.0.0](https://github.com/jiangcwit/html-ppt-generator/tree/v1.0.0)
+**作者** 小程数字实验室 · **版本** [v1.1.0](https://github.com/jiangcwit/html-ppt-generator/tree/v1.1.0)
 
 **用 AI 生成电影级 HTML PPT 演示。**
 
@@ -14,6 +14,19 @@
 <img alt="styles" src="https://img.shields.io/badge/styles-4-7aa2ff">
 <img alt="offline" src="https://img.shields.io/badge/build-offline%20%C2%B7%20no%20npm-9aa3b2">
 </p>
+
+## 动效设计
+
+每套有 5 种可单独选择的转场。六页示例按 1、2、3、4、2、5 播放，第二次图文页复用同一种转场，呼应前面的问题。
+
+| 模板 | 1 封面 | 2 图文 | 3 案例 | 4 数据 | 5 收束 |
+| --- | --- | --- | --- | --- | --- |
+| 极简杂志风 | 斜切揭封 | 折页展开 | 套印归位 | 栏线扩展 | 抽出底稿 |
+| 科技发布会风 | 光圈启动 | 扫描成像 | 双向接通 | 频段锁定 | 纵深穿越 |
+| Bento Grid 卡片风 | 圆角开箱 | 侧滑回弹 | 卡片翻面 | 底托升起 | 叠卡铺开 |
+| 极简发布会风 | 宽银幕开幕 | 柔焦显影 | 暗场曝光 | 镜头拉远 | 地平线升起 |
+
+例如在单页添加 `"transition": 3`，四套模板会各自调用第三种动效。可用 `"tech": {"transition": 2}` 单独调整科技版。默认按页型选择，`"transition": "classic"` 恢复旧版进场。页内标题、图表和场景动画独立保留。`motion` 为 `soft`、`none` 或系统开启减少动态效果时停用这些转场。
 
 ## 效果展示
 

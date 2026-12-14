@@ -1,7 +1,7 @@
 ({
- enter({s,batch,smooth,focus,fade,rise}){
+ enter({s,intro,batch,smooth,focus,fade,rise}){
    if(s.dataset.type==='scene'){
-     s.animate(fade,{duration:660});
+     intro(fade,{duration:660});
      batch('.art',[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],0,1050);
  batch('.copy h2',[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],250,950);
  batch('.copy .en,.copy p',rise,610,790,200);
@@ -9,7 +9,7 @@
    }
    batch('.barcode',[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],1310,860);
    batch('.rows article>span',[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],750,690,255);
-   s.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:750,easing:smooth});
+   intro([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:750,easing:smooth});
    batch('.bg',[{clipPath:'circle(0% at 72% 42%)'},{clipPath:'circle(100% at 72% 42%)'}],90,1250);
    batch('.top,.foot',fade,320,800);
    batch('.rule',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],430,1200);

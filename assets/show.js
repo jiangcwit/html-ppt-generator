@@ -53,18 +53,23 @@ function enter(s){
 
  if(s.dataset.motion==='none')return;
  if(s.dataset.motion==='soft'){s.animate(fade,{duration:580});return}
+ const preset=transitions[s.dataset.theme][Number(s.dataset.transition)-1];
+ function intro(frames,options){
+   if(!preset)return s.animate(frames,options);
+   return s.animate(preset.frames,{duration:Math.min(preset.ms,Number(s.dataset.ms)),easing:'cubic-bezier(.33,.06,.22,1)'});
+ }
  if(s.dataset.type==='compare'){
-   s.animate(fade,{duration:490});
+   intro(fade,{duration:490});
    batch('.copy>*',rise,110,700,140);
    batch('.measure i',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],520,960,210);
    batch('.measure strong',fade,990,690,210);
    return;
  }
  if(s.matches('.focus')){
-   s.animate(fade,{duration:700});batch('.en,h2,p',focus,230,1170,235);
+   intro(fade,{duration:700});batch('.en,h2,p',focus,230,1170,235);
    return;
  }
- themes[s.dataset.theme].enter({s,batch,smooth,focus,fade,rise});
+ themes[s.dataset.theme].enter({s,intro,batch,smooth,focus,fade,rise});
 }
 function canvasScene(s){
  const cv=s.querySelector('canvas');if(!cv)return null;

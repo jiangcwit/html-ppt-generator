@@ -28,6 +28,16 @@ function buildStyle(style){
  const mod=modules[style],dir=path.join(root,style);
  const load=name=>fs.readFileSync(path.join(dir,name),'utf8');
  const css=load('theme.css'),motion=load('motion.js');
+ const transitions=fs.existsSync(path.join(dir,'transitions.json'))?JSON.parse(load('transitions.json')):[];
+ if(fs.existsSync(path.join(dir,'transitions.json'))){
+   if(!Array.isArray(transitions)||transitions.length<5||
+      new Set(transitions.map(t=>JSON.stringify(t.frames))).size<5)
+     throw Error(style+' 需要至少 5 种不同的动效');
+   for(const t of transitions){
+     if(!t.name||!Number.isFinite(t.ms)||t.ms<=0||t.ms>1200||!Array.isArray(t.frames)||t.frames.length<2)
+       throw Error(style+' 动效配置无效 '+t.name);
+   }
+ }
  const shapes=fs.existsSync(path.join(dir,'shapes.cjs'))?require(path.join(dir,'shapes.cjs')):{};
  const pages=spec.slides.map((raw,index)=>{
    const fail=msg=>{throw Error(style+' 第 '+(index+1)+' 页，'+msg)};
@@ -42,6 +52,9 @@ function buildStyle(style){
    data.counter=pad(index+1)+' / '+pad(spec.slides.length);
    const mode=data.motion??spec.motion??'full';
    if(!['full','soft','none'].includes(mode))fail('motion 只支持 full / soft / none');
+   const requested=data.transition??spec.transition??'auto';
+   const preset=requested==='auto'?(transitions.length?{cover:1,scene:2,focus:2,case:3,compare:4,points:5}[type]:'classic'):requested;
+   if(preset!=='classic'&&(!Number.isInteger(preset)||!transitions[preset-1]))fail('无效的 transition 编号 '+preset);
    let template;
    if(type!=='focus'){
      const fileName=type+'.html';
@@ -63,7 +76,7 @@ function buildStyle(style){
      if(!data.image&&(!art||!/^[a-z0-9-]+$/.test(art)))fail('缺少或无效的内置图片名');
      data.image=image(data.image,path.join(dir,'images',art+'.webp'));
    }
-   return template.replace('<section ', '<section data-theme="'+style+'" data-type="'+type+'" data-motion="'+mode+'" data-width="'+(mod.width[type]??810)+'" data-ms="'+ms+'" data-taps="'+(data.taps===2?2:1)+'" ')
+   return template.replace('<section ', '<section data-transition="'+preset+'" data-theme="'+style+'" data-type="'+type+'" data-motion="'+mode+'" data-width="'+(mod.width[type]??810)+'" data-ms="'+ms+'" data-taps="'+(data.taps===2?2:1)+'" ')
     .replace(/@(\w+)/g,(tag,key)=>shapes[key]??tag)
     .replace(/\{\{([.\w]+)\}\}/g,(_,key)=>{
       const value=key.split('.').reduce((a,k)=>a?.[k],data);
@@ -73,7 +86,7 @@ function buildStyle(style){
       return text.replace(/\r?\n/g,style==='bento'||style==='tech'||['focus','scene','compare'].includes(type)?'<br>':'');
     });
  });
- return {style,css,motion,body:pages.join('\n')};
+ return {style,css,motion,transitions,body:pages.join('\n')};
 }
 const parts=selected.map(buildStyle);
 const count=spec.slides.length;
@@ -100,7 +113,8 @@ function documentFor(group){
   <button id="full" title="全屏 (F)" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </footer>
 <div id="time"></div>
-<script>const themes={${group.map(g=>JSON.stringify(g.style)+':'+g.motion).join(',')}};
+<script>const transitions=${JSON.stringify(Object.fromEntries(group.map(g=>[g.style,g.transitions])))};
+const themes={${group.map(g=>JSON.stringify(g.style)+':'+g.motion).join(',')}};
 ${read('show.js')}</script>
 </body>
 </html>`;

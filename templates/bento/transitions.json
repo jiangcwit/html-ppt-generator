@@ -1,0 +1,7 @@
+[
+  {"name": "圆角开箱", "ms": 870, "frames": [{"clipPath": "inset(38% 42% round 110px)"}, {"clipPath": "inset(0% round 0px)"}]},
+  {"name": "侧滑回弹", "ms": 820, "frames": [{"opacity": 0, "transform": "translateX(42%)"}, {"opacity": 1, "transform": "translateX(-2%)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "卡片翻面", "ms": 810, "frames": [{"opacity": 0, "transform": "perspective(1800px) rotateX(65deg)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "底托升起", "ms": 760, "frames": [{"opacity": 0, "transform": "translateY(50%) scale(.8)"}, {"opacity": 1, "transform": "translateY(0) scale(.94)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "叠卡铺开", "ms": 900, "frames": [{"opacity": 0, "transform": "rotate(10deg) scale(.66)"}, {"opacity": 1, "transform": "rotate(-1deg) scale(.98)"}, {"opacity": 1, "transform": "none"}]}
+]

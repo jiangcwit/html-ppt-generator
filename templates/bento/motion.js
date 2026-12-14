@@ -1,7 +1,7 @@
 ({
- enter({s,batch,smooth,focus,fade,rise}){
+ enter({s,intro,batch,smooth,focus,fade,rise}){
    if(s.dataset.type==='scene'){
-     s.animate(fade,{duration:660});
+     intro(fade,{duration:660});
      batch('.art',[{opacity:0,transform:'perspective(1600px) rotateY(-64deg) scale(.72)'},{opacity:1,transform:'none'}],160,1110,0,'cubic-bezier(.25,1.2,.4,1)');
  batch('.copy>*',rise,280,810,180);
  batch('.art img',[{scale:'1.18'},{scale:'1'}],370,1650);
@@ -9,7 +9,7 @@
    }
    batch('.metric',[{scale:'1'},{scale:'1.045'},{scale:'1'}],2060,480,460,'ease-in-out');
    batch('.b3 h3,.b3 p',rise,860,700,110);
-   s.animate(fade,{duration:410});
+   intro(fade,{duration:410});
    batch('.tile',[{opacity:0,transform:'perspective(1500px) translateY(135px) rotateX(-22deg) scale(.87)'},{opacity:1,transform:'none'}],70,970,115,'cubic-bezier(.22,1.14,.32,1)');
    batch('h1,h2,.tile p',rise,420,850);
    batch('.photo img',[{transform:'scale(1.23)'},{transform:'scale(1)'}],240,1800);

@@ -1,7 +1,7 @@
 ({
- enter({s,batch,smooth,focus,fade,rise}){
+ enter({s,intro,batch,smooth,focus,fade,rise}){
    if(s.dataset.type==='scene'){
-     s.animate(fade,{duration:660});
+     intro(fade,{duration:660});
      batch('.art img',[{scale:'1.12'},{scale:'1'}],0,9800,0,'ease-out');
  batch('.copy .en,.copy p',fade,690,1350,870);
  batch('.copy h2',[{letterSpacing:'.22em',opacity:0,filter:'blur(14px)'},{letterSpacing:'.04em',opacity:1,filter:'blur(0)'}],360,1700);
@@ -9,7 +9,7 @@
    }
    batch('.list b',[{opacity:0,filter:'blur(9px)'},{opacity:1,filter:'blur(0)'}],1650,1050,690);
    batch('.c1 .en',[{letterSpacing:'.76em'},{letterSpacing:'.46em'}],450,1900);
-   s.animate([{opacity:0},{opacity:1}],{duration:1150,easing:'ease-in-out'});
+   intro([{opacity:0},{opacity:1}],{duration:1150,easing:'ease-in-out'});
    batch('img',[{transform:'scale(1.003)'},{transform:'scale(1.085)'}],0,15500,0,'linear',{fill:'both'});
    batch('.en',fade,500,1650);
    batch('h1,.c3 h2',focus,650,1900);

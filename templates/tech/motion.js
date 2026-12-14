@@ -1,7 +1,7 @@
 ({
- enter({s,batch,smooth,focus,fade,rise}){
+ enter({s,intro,batch,smooth,focus,fade,rise}){
    if(s.dataset.type==='scene'){
-     s.animate(fade,{duration:660});
+     intro(fade,{duration:660});
      batch('.art',[{clipPath:'inset(50% 0)'},{clipPath:'inset(0)'}],0,950);
  batch('.beam',[{translate:'0 -540px',opacity:0},{opacity:1},{translate:'0 540px',opacity:0}],70,1170,0,'ease-in-out');
  batch('.copy>*',focus,360,860,200);
@@ -9,7 +9,7 @@
    }
    batch('svg circle[stroke-dasharray]',[{strokeDashoffset:184},{strokeDashoffset:0}],1100,3300);
    batch('.caps article span',[{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0)'}],760,720,260);
-   s.animate(fade,{duration:500});
+   intro(fade,{duration:500});
    batch('.bg',[{opacity:.2,transform:'scale(1.28)',filter:'brightness(2.8)'},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],0,1700);
    batch('.label,.stamp',fade,270);
    batch('h1 span,h2',focus,310,1100,170);

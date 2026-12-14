@@ -1,0 +1,7 @@
+[
+  {"name": "宽银幕开幕", "ms": 1180, "frames": [{"clipPath": "inset(50% 0%)"}, {"clipPath": "inset(0%)"}]},
+  {"name": "柔焦显影", "ms": 1160, "frames": [{"opacity": 0, "filter": "blur(24px)"}, {"opacity": 1, "filter": "blur(0px)"}]},
+  {"name": "暗场曝光", "ms": 1150, "frames": [{"filter": "brightness(0)"}, {"filter": "brightness(.32)", "offset": 0.44}, {"filter": "brightness(1)"}]},
+  {"name": "镜头拉远", "ms": 1120, "frames": [{"opacity": 0, "transform": "scale(1.16)"}, {"opacity": 1, "transform": "none"}]},
+  {"name": "地平线升起", "ms": 1170, "frames": [{"clipPath": "inset(78% 0 22%)", "opacity": 0}, {"clipPath": "inset(0%)", "opacity": 1}]}
+]
