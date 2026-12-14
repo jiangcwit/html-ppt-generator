@@ -15,48 +15,36 @@
 
 ## 效果展示
 
-同一份内容《AI 时代程序员的归宿》，四种讲法。下面是真实录屏，点图进实况演示。
+同一份内容《AI 时代程序员的归宿》，四种讲法。下面四张是技能自带的 `export.cjs` 从 HTML 实录的循环动图，不是设计稿。
+
+想自己翻着看：克隆仓库后直接用浏览器打开 `docs/demo/showreel.html`（四套 12 页连播），或 `docs/demo/magazine.html` / `tech.html` / `bento.html` / `cinema.html`。都是离线单文件，不需要起服务，也不需要联网。
 
 <table>
 <tr>
 <td width="50%">
-<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/magazine.html"><img src="docs/demo/gifs/magazine.gif" alt="极简杂志风"></a>
+<img src="docs/demo/gifs/magazine.gif" alt="极简杂志风">
 <b>极简杂志风 <code>magazine</code></b><br>
 米白纸面、朱红几何块，标题揭幕与纸张叠印。适合观点表达、编辑叙事。
 </td>
 <td width="50%">
-<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/tech.html"><img src="docs/demo/gifs/tech.gif" alt="科技发布会风"></a>
+<img src="docs/demo/gifs/tech.gif" alt="科技发布会风">
 <b>科技发布会风 <code>tech</code></b><br>
 深蓝近黑、冷光扫过，双路汇流与波形推进。适合技术路径、架构与流程。
 </td>
 </tr>
 <tr>
 <td width="50%">
-<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/bento.html"><img src="docs/demo/gifs/bento.gif" alt="Bento Grid 卡片风"></a>
+<img src="docs/demo/gifs/bento.gif" alt="Bento Grid 卡片风">
 <b>Bento Grid 卡片风 <code>bento</code></b><br>
 错峰翻入、指针点击、结果卡落位。适合操作演示、前后对比。
 </td>
 <td width="50%">
-<a href="https://xiaocheng-lab.github.io/html-ppt-generator/demo/cinema.html"><img src="docs/demo/gifs/cinema.gif" alt="极简发布会风"></a>
+<img src="docs/demo/gifs/cinema.gif" alt="极简发布会风">
 <b>极简发布会风 <code>cinema</code></b><br>
 光影慢推、双涟漪、远景收束。适合讲故事、开场与落幕。
 </td>
 </tr>
 </table>
-
-## 在线体验
-
-不用装任何东西，直接看：
-
-**→ https://xiaocheng-lab.github.io/html-ppt-generator/**
-
-| 入口 | 说明 |
-| --- | --- |
-| [连播合集](https://xiaocheng-lab.github.io/html-ppt-generator/demo/showreel.html) | 四套风格 12 页顺序播放，适合一次性看全 |
-| [极简杂志风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/magazine.html) | `magazine` |
-| [科技发布会风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/tech.html) | `tech` |
-| [Bento Grid 卡片风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/bento.html) | `bento` |
-| [极简发布会风](https://xiaocheng-lab.github.io/html-ppt-generator/demo/cinema.html) | `cinema` |
 
 ## 安装
 
@@ -143,7 +131,7 @@ GIF 另需支持 `palettegen` / `paletteuse` 的 FFmpeg（可选 Gifsicle 压缩
 ├── scripts/
 │   ├── build.cjs             # 按风格把 deck.json 渲染成离线 HTML
 │   └── export.cjs            # 截帧校验，导出 PNG / PDF / PPTX / GIF
-├── docs/                     # GitHub Pages：在线体验页 + 四套实况演示 + 动图
+├── docs/                     # 示例落地页 + 四套演示 HTML + 录屏动图（浏览器直接打开）
 └── ci/build.yml.example      # 构建自检，复制到 .github/workflows/build.yml 即启用
 ```
 
